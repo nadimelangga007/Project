@@ -3,10 +3,10 @@
   "fps": 30,
   "scenes": [
     {
-      "text": "Selamat datang di video pertama kita",
+      "text": "Ini contoh narasi scene 1 untuk tes tampilan penjelasan.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
-      "seconds": 2.42,
+      "seconds": 4.0,
       "place": "kota",
       "time": "siang",
       "action": "bicara",
@@ -16,117 +16,158 @@
       "pembawa": 0,
       "pembicara": 0,
       "ekspresi": "senang",
-      "reaksi": "netral"
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "judul",
+        "judul": "Cara Kerja Sel Surya",
+        "sub": "Dari cahaya jadi listrik"
+      }
     },
     {
-      "text": "Kata kata ini muncul satu per satu mengikuti suara",
-      "voice": "id-ID-GadisNeural",
-      "audio": "audio/scene2.mp3",
-      "seconds": 3.31,
-      "place": "taman",
-      "time": "pagi",
-      "action": "bicara",
-      "prop": "tidak",
-      "cuaca": "mendung",
-      "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 1,
-      "ekspresi": "sedih",
-      "reaksi": "kaget"
-    },
-    {
-      "text": "Marah!",
+      "text": "Ini contoh narasi scene 2 untuk tes tampilan penjelasan.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
-      "seconds": 2.42,
-      "place": "kafe",
-      "time": "malam",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "siang",
       "action": "bicara",
       "prop": "tidak",
       "cuaca": "cerah",
       "mood": "normal",
       "pembawa": 0,
-      "pembicara": 2,
-      "ekspresi": "marah",
-      "reaksi": "sedih"
-    },
-    {
-      "text": "Kaget banget ternyata semuanya beneran jalan",
-      "voice": "id-ID-GadisNeural",
-      "audio": "audio/scene2.mp3",
-      "seconds": 3.31,
-      "place": "desa",
-      "time": "siang",
-      "action": "jalan",
-      "prop": "pedang",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 2,
       "pembicara": 0,
-      "ekspresi": "kaget",
-      "reaksi": "netral"
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "angka",
+        "judul": "Air di Bumi",
+        "sub": "",
+        "nilai": 71,
+        "satuan": "%",
+        "label": "permukaan bumi tertutup air"
+      }
     },
     {
-      "text": "Sedih tapi tetap semangat",
+      "text": "Ini contoh narasi scene 3 untuk tes tampilan penjelasan.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
-      "seconds": 2.42,
-      "place": "kelas",
+      "seconds": 4.0,
+      "place": "kota",
       "time": "siang",
       "action": "bicara",
       "prop": "tidak",
       "cuaca": "cerah",
       "mood": "normal",
       "pembawa": 0,
-      "pembicara": 2,
+      "pembicara": 0,
       "ekspresi": "senang",
-      "reaksi": "marah"
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "bar",
+        "judul": "Listrik per Tahun",
+        "sub": "",
+        "data": [
+          {
+            "label": "2019",
+            "nilai": 20
+          },
+          {
+            "label": "2020",
+            "nilai": 35
+          },
+          {
+            "label": "2021",
+            "nilai": 50
+          },
+          {
+            "label": "2022",
+            "nilai": 80
+          },
+          {
+            "label": "2023",
+            "nilai": 120
+          }
+        ]
+      }
     },
     {
-      "text": "Dan sekarang semuanya selesai dengan senang",
-      "voice": "id-ID-GadisNeural",
-      "audio": "audio/scene2.mp3",
-      "seconds": 3.31,
-      "place": "pantai",
-      "time": "senja",
-      "action": "jalan",
-      "prop": "bunga",
+      "text": "Ini contoh narasi scene 4 untuk tes tampilan penjelasan.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "siang",
+      "action": "bicara",
+      "prop": "tidak",
       "cuaca": "cerah",
       "mood": "normal",
-      "pembawa": 1,
-      "pembicara": 1,
-      "ekspresi": "netral",
-      "reaksi": "senang"
-    }
-  ],
-  "karakter": [
-    {
-      "nama": "Raka",
-      "gender": "cowok",
-      "baju": "biru",
-      "celana": "hitam",
-      "rambut": "hitam",
-      "gaya_rambut": "pendek",
-      "aksesori": "topi"
+      "pembawa": 0,
+      "pembicara": 0,
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "donut",
+        "judul": "Komposisi Udara",
+        "sub": "",
+        "nilai": 78,
+        "label": "nitrogen di atmosfer"
+      }
     },
     {
-      "nama": "Sari",
-      "gender": "cewek",
-      "baju": "merah",
-      "celana": "cokelat",
-      "rambut": "cokelat",
-      "gaya_rambut": "kuncir",
-      "aksesori": "kacamata"
+      "text": "Ini contoh narasi scene 5 untuk tes tampilan penjelasan.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "siang",
+      "action": "bicara",
+      "prop": "tidak",
+      "cuaca": "cerah",
+      "mood": "normal",
+      "pembawa": 0,
+      "pembicara": 0,
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "langkah",
+        "judul": "Proses Fotosintesis",
+        "sub": "",
+        "items": [
+          "Daun menyerap cahaya",
+          "Akar menyerap air",
+          "CO2 masuk lewat stomata",
+          "Glukosa dan oksigen terbentuk"
+        ]
+      }
     },
     {
-      "nama": "Pak Joko",
-      "gender": "cowok",
-      "baju": "hijau",
-      "celana": "abu",
-      "rambut": "abu",
-      "gaya_rambut": "botak",
-      "aksesori": "keduanya"
+      "text": "Ini contoh narasi scene 6 untuk tes tampilan penjelasan.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "siang",
+      "action": "bicara",
+      "prop": "tidak",
+      "cuaca": "cerah",
+      "mood": "normal",
+      "pembawa": 0,
+      "pembicara": 0,
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "atom",
+        "judul": "Atom Natrium",
+        "sub": "",
+        "unsur": "Natrium",
+        "elektron": [
+          2,
+          8,
+          1
+        ]
+      }
     }
   ],
-  "gaya": "kinetic"
+  "gaya": "maths",
+  "mode": "penjelasan"
 }

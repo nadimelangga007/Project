@@ -18,6 +18,9 @@ RAMBUT = ["hitam", "cokelat", "pirang", "merah", "ungu", "abu", "biru"]
 GAYA = ["pendek", "panjang", "kuncir", "botak"]
 AKS = ["tidak", "topi", "kacamata", "keduanya"]
 VOICE = {"cowok": "id-ID-ArdiNeural", "cewek": "id-ID-GadisNeural"}
+CE_GAYA = ["pixel", "stick", "papan", "komik", "kinetic"]
+EX_GAYA = ["synthwave", "papercut", "isometric", "glow", "maths"]
+TIPE = ["judul", "angka", "bar", "donut", "langkah", "atom"]
 candidates = [
     os.environ.get("GEMINI_MODEL", "").strip(),
     "gemini-3.8-flash",
@@ -28,9 +31,12 @@ candidates = [
 models = [m for m in candidates if m]
 
 prompt = (
-    "Kamu penulis naskah video pendek vertikal berbahasa Indonesia. "
-    "Dari ide di bawah, buat 4 sampai 6 scene. "
-    "Tiap scene satu kalimat pendek (maksimal 12 kata) yang enak dibacakan. "
+    "Kamu pembuat naskah video pendek vertikal berbahasa Indonesia. "
+    "Pertama pilih kolom mode: cerita (kisah dengan tokoh yang saling ngobrol) atau penjelasan "
+    "(menjelaskan topik, fakta, cara kerja, atau data, tanpa karakter). "
+    "Kalau ide meminta menjelaskan sesuatu, pilih penjelasan; kalau berupa kisah atau tokoh, pilih cerita. "
+    "ATURAN MODE CERITA: "
+    "Buat 4 sampai 6 scene. Tiap scene satu kalimat pendek (maksimal 12 kata) yang enak dibacakan. "
     "Buat daftar karakter di kolom karakter (2 sampai 3 orang, nama pendek sesuai cerita). "
     "Tiap karakter punya: nama, gender (cowok atau cewek), baju (biru, merah, hijau, kuning, ungu, pink, oranye, hitam, putih, abu), "
     "celana (biru, hitam, cokelat, abu, hijau), rambut (hitam, cokelat, pirang, merah, ungu, abu, biru), "
@@ -49,9 +55,29 @@ prompt = (
     "Kolom pembawa adalah nomor urut karakter yang membawa benda itu (mulai dari 0). "
     "Kolom cuaca pilih satu: cerah, mendung, hujan, salju, kabut. "
     "Kolom mood pilih satu: normal, ceria, sedih, tegang, seram (suasana hati adegan). "
-    'Balas HANYA JSON valid dengan bentuk: {"title": "...", "gaya": "pixel", "karakter": [{"nama": "...", "gender": "...", "baju": "...", "celana": "...", "rambut": "...", "gaya_rambut": "...", "aksesori": "..."}], '
+    "Kolom gaya (satu untuk seluruh video) pilih satu: pixel, stick (stick figure di kertas putih), papan (papan tulis kapur), "
+    "komik (komik dengan balon dialog), kinetic (hanya teks besar yang bergerak, tanpa karakter). "
+    "Isi pixel kecuali ide menyebut gaya lain dengan jelas. "
+    'Bentuk JSON mode cerita: {"mode": "cerita", "title": "...", "gaya": "pixel", "karakter": [{"nama": "...", "gender": "...", "baju": "...", "celana": "...", "rambut": "...", "gaya_rambut": "...", "aksesori": "..."}], '
     '"scenes": [{"text": "...", "pembicara": 0, "ekspresi": "...", "reaksi": "...", "place": "...", "time": "...", "action": "...", "prop": "...", "pembawa": 0, "cuaca": "...", "mood": "..."}]}. '
-    "Kolom gaya (satu untuk seluruh video) pilih satu: pixel, stick (stick figure di kertas putih), papan (papan tulis kapur), komik (komik dengan balon dialog), kinetic (hanya teks besar yang bergerak, tanpa karakter). Isi pixel kecuali ide menyebut gaya lain dengan jelas. "
+    "ATURAN MODE PENJELASAN: "
+    "Buat 4 sampai 6 scene. Isi kolom gaya satu dari: synthwave (neon retro), papercut (kertas berlapis), isometric (blok miring), "
+    "glow (latar gelap dengan garis menyala, cocok untuk sains), maths (diagram rapi di kertas krem); "
+    "pilih sesuai permintaan ide, atau yang paling cocok dengan topik. "
+    "Isi kolom narator: cowok atau cewek. "
+    "Tiap scene hanya punya text (narasi satu sampai dua kalimat pendek, maksimal 25 kata) dan visual. "
+    "Visual punya tipe: judul, angka, bar, donut, langkah, atau atom, dengan isian judul (maksimal 20 karakter) dan sub (maksimal 40 karakter, boleh kosong), serta: "
+    "untuk angka isi nilai (angka), satuan (misalnya % atau km), dan label; "
+    "untuk bar isi data berupa 3 sampai 6 pasangan label (maksimal 10 karakter) dan nilai (angka); "
+    "untuk donut isi nilai (0 sampai 100) dan label; "
+    "untuk langkah isi langkah berupa 3 sampai 5 teks pendek (maksimal 28 karakter); "
+    "untuk atom isi unsur (nama unsur) dan elektron (jumlah elektron per kulit, contoh [2, 8, 1]). "
+    "Scene pertama biasanya bertipe judul. "
+    "Gunakan fakta yang benar dan jangan mengarang angka; kalau tidak yakin dengan angka, pakai tipe judul atau langkah. "
+    'Bentuk JSON mode penjelasan: {"mode": "penjelasan", "title": "...", "gaya": "...", "narator": "...", '
+    '"scenes": [{"text": "...", "visual": {"tipe": "...", "judul": "...", "sub": "...", "nilai": 0, "satuan": "...", "label": "...", '
+    '"data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
+    "Balas HANYA JSON valid sesuai mode yang dipilih. "
     "Ide: " + ide
 )
 
@@ -102,6 +128,75 @@ def as_idx(v, n):
     return min(max(i, 0), n - 1)
 
 
+def num(v, default=0):
+    try:
+        f = float(v)
+    except Exception:
+        return default
+    return int(f) if f == int(f) else round(f, 2)
+
+
+def lst(v):
+    return v if isinstance(v, list) else []
+
+
+mode = pick(result.get("mode"), ["cerita", "penjelasan"], "cerita")
+
+if mode == "penjelasan":
+    nar = pick(result.get("narator"), ["cowok", "cewek"], "cewek")
+    title = str(result.get("title") or "Video")
+    for s in result["scenes"]:
+        s["text"] = str(s.get("text") or "...")
+        s["voice"] = VOICE[nar]
+        s["pitch"] = "+0Hz"
+        v = s.get("visual") if isinstance(s.get("visual"), dict) else {}
+        t = pick(v.get("tipe"), TIPE, "judul")
+        o = {"tipe": t, "judul": str(v.get("judul") or "")[:24], "sub": str(v.get("sub") or "")[:44]}
+        if t == "angka":
+            o["nilai"] = num(v.get("nilai"))
+            o["satuan"] = str(v.get("satuan") or "")[:6]
+            o["label"] = str(v.get("label") or "")[:40]
+        elif t == "donut":
+            o["nilai"] = min(max(num(v.get("nilai")), 0), 100)
+            o["label"] = str(v.get("label") or "")[:40]
+        elif t == "bar":
+            data = []
+            for d in lst(v.get("data"))[:6]:
+                if isinstance(d, dict):
+                    data.append({"label": str(d.get("label") or "")[:10], "nilai": num(d.get("nilai"))})
+            if len(data) < 2:
+                o["tipe"] = "judul"
+            else:
+                o["data"] = data
+        elif t == "langkah":
+            items = [str(x)[:28] for x in lst(v.get("langkah"))[:5] if str(x).strip()]
+            if len(items) < 2:
+                o["tipe"] = "judul"
+            else:
+                o["items"] = items
+        elif t == "atom":
+            el = []
+            for x in lst(v.get("elektron"))[:4]:
+                n = int(num(x))
+                if 0 < n <= 18:
+                    el.append(n)
+            o["unsur"] = str(v.get("unsur") or "")[:14]
+            o["elektron"] = el or [2, 8, 1]
+        if o["tipe"] == "judul" and not o["judul"]:
+            o["judul"] = title[:24]
+        s["visual"] = o
+    result.pop("karakter", None)
+    result["mode"] = "penjelasan"
+    result["gaya"] = pick(result.get("gaya"), EX_GAYA, "glow")
+    result["fps"] = 30
+    result["title"] = title
+    with open("data/story.json", "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+    print("Mode: penjelasan, gaya:", result["gaya"], ", narator:", nar)
+    for s in result["scenes"]:
+        print("-", s["visual"]["tipe"], ":", s["text"])
+    sys.exit(0)
+
 kar = result.get("karakter")
 if not isinstance(kar, list) or not kar:
     kar = [{"nama": "Ardi", "gender": "cowok"}, {"nama": "Gadis", "gender": "cewek"}]
@@ -150,14 +245,16 @@ for s in result["scenes"]:
     s["mood"] = pick(s.get("mood"), MOODS, "normal")
     s["text"] = str(s.get("text") or "...")
 
+result["mode"] = "cerita"
 result["karakter"] = cleaned
-result["gaya"] = pick(result.get("gaya"), ["pixel", "stick", "papan", "komik", "kinetic"], "pixel")
+result["gaya"] = pick(result.get("gaya"), CE_GAYA, "pixel")
 result["fps"] = 30
 result.setdefault("title", "Video")
 
 with open("data/story.json", "w", encoding="utf-8") as f:
     json.dump(result, f, ensure_ascii=False, indent=2)
 
+print("Mode: cerita, gaya:", result["gaya"])
 print("Karakter:", ", ".join(c["nama"] + " (" + c["gender"] + ")" for c in cleaned))
 print("Naskah:", len(result["scenes"]), "scene")
 for s in result["scenes"]:

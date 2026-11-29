@@ -14,6 +14,7 @@ import { loadFont as loadComic } from "@remotion/google-fonts/Bangers";
 import { Cast, S as CHAR_S, STRIDE, CF, DEFAULT_KARAKTER } from "./Char";
 import { Interior, INTERIORS } from "./Places";
 import { Outdoor, OUTDOORS } from "./Outdoor";
+import { ExplainScene } from "./Explain";
 import { StickBg, StickCast, KomikCast, speakerX } from "./Stick";
 import { Kinetic } from "./Kinetic";
 import { SceneCtx, Mood, Particles, CUACA, MOODS } from "./Weather";
@@ -251,7 +252,9 @@ export const Video = ({ story }) => {
         if (scene.action === "jalan") walked += duration;
         return (
           <Sequence key={i} from={from} durationInFrames={duration}>
-            <Scene
+            {story.mode === "penjelasan" ? (
+              <ExplainScene text={scene.text} audio={scene.audio} visual={scene.visual} gaya={story.gaya} duration={duration} />
+            ) : (<Scene
               text={scene.text}
               audio={scene.audio}
               voice={scene.voice || ""}
@@ -269,7 +272,7 @@ export const Video = ({ story }) => {
               ekspresi={scene.ekspresi}
               reaksi={scene.reaksi}
               mood={scene.mood}
-            />
+            />)}
           </Sequence>
         );
       })}
