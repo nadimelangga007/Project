@@ -3,7 +3,7 @@
   "fps": 30,
   "scenes": [
     {
-      "text": "Halo dunia!",
+      "text": "Selamat datang di video pertama kita",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 2.42,
@@ -19,7 +19,7 @@
       "reaksi": "netral"
     },
     {
-      "text": "Ini video pertamaku.",
+      "text": "Kata kata ini muncul satu per satu mengikuti suara",
       "voice": "id-ID-GadisNeural",
       "audio": "audio/scene2.mp3",
       "seconds": 3.31,
@@ -35,7 +35,7 @@
       "reaksi": "kaget"
     },
     {
-      "text": "Halo dunia!",
+      "text": "Marah!",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 2.42,
@@ -51,7 +51,7 @@
       "reaksi": "sedih"
     },
     {
-      "text": "Ini video pertamaku.",
+      "text": "Kaget banget ternyata semuanya beneran jalan",
       "voice": "id-ID-GadisNeural",
       "audio": "audio/scene2.mp3",
       "seconds": 3.31,
@@ -67,7 +67,7 @@
       "reaksi": "netral"
     },
     {
-      "text": "Halo dunia!",
+      "text": "Sedih tapi tetap semangat",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 2.42,
@@ -83,7 +83,7 @@
       "reaksi": "marah"
     },
     {
-      "text": "Ini video pertamaku.",
+      "text": "Dan sekarang semuanya selesai dengan senang",
       "voice": "id-ID-GadisNeural",
       "audio": "audio/scene2.mp3",
       "seconds": 3.31,
@@ -128,5 +128,5 @@
       "aksesori": "keduanya"
     }
   ],
-  "gaya": "komik"
+  "gaya": "kinetic"
 }

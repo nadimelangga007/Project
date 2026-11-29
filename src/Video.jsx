@@ -15,6 +15,7 @@ import { Cast, S as CHAR_S, STRIDE, CF, DEFAULT_KARAKTER } from "./Char";
 import { Interior, INTERIORS } from "./Places";
 import { Outdoor, OUTDOORS } from "./Outdoor";
 import { StickBg, StickCast, KomikCast, speakerX } from "./Stick";
+import { Kinetic } from "./Kinetic";
 import { SceneCtx, Mood, Particles, CUACA, MOODS } from "./Weather";
 
 const { fontFamily } = loadFont();
@@ -186,12 +187,13 @@ const Scene = ({ text, audio, voice, duration, place, time, action, prop, cuaca,
   return (
     <AbsoluteFill style={{ backgroundColor: "#1a1c2c" }}>
       <Audio src={staticFile(audio)} />
+      {gaya === "kinetic" && <Kinetic text={text} duration={duration} time={t} cuaca={cu} mood={mo} ekspresi={ekspresi} nama={nama} place={p} />}
       <svg
         width="1080"
         height="1920"
         viewBox="0 0 72 128"
         shapeRendering="crispEdges"
-        style={{ position: "absolute", left: 0, top: 0 }}
+        style={{ position: "absolute", left: 0, top: 0, display: gaya === "kinetic" ? "none" : "block" }}
       >
         <SceneCtx.Provider value={{ cuaca: cu }}><Pan sc={action === "jalan" ? ((walkStart + frame) * CHAR_S * STRIDE) / CF : 0}>{stk ? <StickBg place={p} time={t} variant={gaya} frame={frame} /> : INTERIORS.includes(p) ? <Interior place={p} time={t} /> : <Outdoor place={p} time={t} frame={frame} />}</Pan></SceneCtx.Provider>
         
@@ -205,6 +207,7 @@ const Scene = ({ text, audio, voice, duration, place, time, action, prop, cuaca,
         style={{
           position: "absolute",
           left: 36,
+          display: gaya === "kinetic" ? "none" : "block",
           right: 36,
           bottom: kom ? 1040 : 90,
           background: kom ? "#ffffff" : "rgba(16, 18, 40, 0.88)",
