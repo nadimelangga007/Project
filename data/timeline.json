@@ -3,7 +3,7 @@
   "fps": 30,
   "scenes": [
     {
-      "text": "Wah, malam ini seru banget!",
+      "text": "Pernahkah kamu bertanya kenapa langit berwarna biru, padahal matahari terlihat kuning?",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
@@ -16,118 +16,170 @@
       "pembawa": 0,
       "pembicara": 0,
       "ekspresi": "senang",
-      "reaksi": "netral"
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "judul",
+        "judul": "Warna Langit",
+        "sub": "Misteri cahaya matahari",
+        "gambar": [
+          {
+            "emoji": "🌍",
+            "label": "Bumi",
+            "kata": "langit",
+            "muncul": 0.36
+          },
+          {
+            "emoji": "☀️",
+            "label": "Matahari",
+            "kata": "matahari",
+            "muncul": 0.709
+          }
+        ]
+      }
     },
     {
-      "text": "Aku masih sedih soal kemarin.",
+      "text": "Cahaya matahari masuk ke atmosfer, lalu tersebar sehingga terlihat langit biru.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kafe",
-      "time": "senja",
-      "action": "bicara",
-      "prop": "tidak",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 1,
-      "ekspresi": "sedih",
-      "reaksi": "kaget"
-    },
-    {
-      "text": "Yuk jalan bareng ke pantai.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "pantai",
-      "time": "senja",
-      "action": "jalan",
-      "prop": "bunga",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 1,
-      "pembicara": 2,
-      "ekspresi": "netral",
-      "reaksi": "netral"
-    },
-    {
-      "text": "Kenapa kalian telat lagi?",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "taman",
-      "time": "pagi",
+      "place": "kota",
+      "time": "malam",
       "action": "bicara",
       "prop": "tidak",
       "cuaca": "cerah",
       "mood": "normal",
       "pembawa": 0,
       "pembicara": 0,
-      "ekspresi": "marah",
-      "reaksi": "netral"
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "gambar",
+        "judul": "Perjalanan Cahaya",
+        "sub": "",
+        "panah": true,
+        "gambar": [
+          {
+            "emoji": "☀️",
+            "label": "Cahaya matahari",
+            "kata": "matahari",
+            "muncul": 0.089
+          },
+          {
+            "emoji": "🌫️",
+            "label": "Atmosfer",
+            "kata": "atmosfer",
+            "muncul": 0.316
+          },
+          {
+            "emoji": "🔵",
+            "label": "Langit biru",
+            "kata": "langit biru",
+            "muncul": 0.848
+          }
+        ]
+      }
     },
     {
-      "text": "Lihat, ada pedang kuno!",
+      "text": "Di bumi ada batu, laut, gunung, dan pohon yang semuanya memantulkan cahaya.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "desa",
-      "time": "siang",
-      "action": "jalan",
-      "prop": "pedang",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 2,
-      "pembicara": 1,
-      "ekspresi": "kaget",
-      "reaksi": "netral"
-    },
-    {
-      "text": "Akhirnya semuanya beres.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "kelas",
-      "time": "siang",
+      "place": "kota",
+      "time": "malam",
       "action": "bicara",
       "prop": "tidak",
       "cuaca": "cerah",
       "mood": "normal",
       "pembawa": 0,
-      "pembicara": 2,
+      "pembicara": 0,
       "ekspresi": "senang",
-      "reaksi": "netral"
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "gambar",
+        "judul": "Isi Bumi",
+        "sub": "",
+        "gambar": [
+          {
+            "emoji": "🪨",
+            "label": "Batu",
+            "kata": "batu",
+            "muncul": 0.16
+          },
+          {
+            "emoji": "🌊",
+            "label": "Laut",
+            "kata": "laut",
+            "muncul": 0.24
+          },
+          {
+            "emoji": "🏔️",
+            "label": "Gunung",
+            "kata": "gunung",
+            "muncul": 0.32
+          },
+          {
+            "emoji": "🌳",
+            "label": "Pohon",
+            "kata": "pohon",
+            "muncul": 0.48
+          }
+        ]
+      }
+    },
+    {
+      "text": "Cahaya putih sebenarnya terdiri dari banyak warna seperti pelangi.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "malam",
+      "action": "bicara",
+      "prop": "tidak",
+      "cuaca": "cerah",
+      "mood": "normal",
+      "pembawa": 0,
+      "pembicara": 0,
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "gambar",
+        "judul": "Spektrum Cahaya",
+        "sub": "",
+        "gambar": [
+          {
+            "emoji": "🌈",
+            "label": "Pelangi",
+            "kata": "pelangi",
+            "muncul": 0.879
+          }
+        ]
+      }
+    },
+    {
+      "text": "Cahaya biru punya panjang gelombang sekitar empat ratus lima puluh nanometer.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "kota",
+      "time": "malam",
+      "action": "bicara",
+      "prop": "tidak",
+      "cuaca": "cerah",
+      "mood": "normal",
+      "pembawa": 0,
+      "pembicara": 0,
+      "ekspresi": "senang",
+      "reaksi": "netral",
+      "visual": {
+        "tipe": "angka",
+        "judul": "Panjang Gelombang",
+        "sub": "",
+        "nilai": 450,
+        "satuan": "nm",
+        "label": "Cahaya Biru"
+      }
     }
   ],
   "gaya": "maths",
-  "mode": "cerita",
-  "karakter": [
-    {
-      "nama": "Raka",
-      "gender": "cowok",
-      "baju": "biru",
-      "celana": "hitam",
-      "rambut": "hitam",
-      "gaya_rambut": "pendek",
-      "aksesori": "topi"
-    },
-    {
-      "nama": "Sari",
-      "gender": "cewek",
-      "baju": "merah",
-      "celana": "cokelat",
-      "rambut": "cokelat",
-      "gaya_rambut": "kuncir",
-      "aksesori": "kacamata"
-    },
-    {
-      "nama": "Pak Joko",
-      "gender": "cowok",
-      "baju": "hijau",
-      "celana": "abu",
-      "rambut": "abu",
-      "gaya_rambut": "botak",
-      "aksesori": "keduanya"
-    }
-  ]
+  "mode": "penjelasan"
 }

@@ -20,7 +20,7 @@ AKS = ["tidak", "topi", "kacamata", "keduanya"]
 VOICE = {"cowok": "id-ID-ArdiNeural", "cewek": "id-ID-GadisNeural"}
 CE_GAYA = ["pixel", "stick", "papan", "komik", "kinetic", "synthwave", "papercut", "isometric", "glow", "maths"]
 EX_GAYA = ["synthwave", "papercut", "isometric", "glow", "maths"]
-TIPE = ["judul", "angka", "bar", "donut", "langkah", "atom"]
+TIPE = ["judul", "angka", "bar", "donut", "langkah", "atom", "gambar"]
 candidates = [
     os.environ.get("GEMINI_MODEL", "").strip(),
     "gemini-3.8-flash",
@@ -66,17 +66,19 @@ prompt = (
     "pilih sesuai permintaan ide, atau yang paling cocok dengan topik. "
     "Isi kolom narator: cowok atau cewek. "
     "Tiap scene hanya punya text (narasi satu sampai dua kalimat pendek, maksimal 25 kata) dan visual. "
-    "Visual punya tipe: judul, angka, bar, donut, langkah, atau atom, dengan isian judul (maksimal 20 karakter) dan sub (maksimal 40 karakter, boleh kosong), serta: "
+    "Visual punya tipe: gambar, judul, angka, bar, donut, langkah, atau atom, dengan isian judul (maksimal 20 karakter) dan sub (maksimal 40 karakter, boleh kosong), serta: "
     "untuk angka isi nilai (angka), satuan (misalnya % atau km), dan label; "
     "untuk bar isi data berupa 3 sampai 6 pasangan label (maksimal 10 karakter) dan nilai (angka); "
     "untuk donut isi nilai (0 sampai 100) dan label; "
     "untuk langkah isi langkah berupa 3 sampai 5 teks pendek (maksimal 28 karakter); "
+    "untuk gambar isi gambar berupa 1 sampai 4 objek, masing-masing punya emoji (satu emoji yang menggambarkan objek, misalnya 🪨 untuk batu, ☀️ untuk matahari, 🌍 untuk bumi), label (nama objek, maksimal 16 karakter), dan kata (kata kunci persis dari narasi, huruf kecil, tempat objek itu disebut); urutkan sesuai urutan disebut dalam narasi; isi panah true kalau objek-objek itu berurutan sebagai sebab-akibat atau alur. "
+    "Utamakan tipe gambar: setiap objek nyata yang disebut dalam narasi (langit, matahari, batu, air, dan sebagainya) harus tampil sebagai gambar pada scene itu; pakai angka, bar, donut, langkah, atau atom hanya kalau memang berupa data atau proses; scene judul juga boleh memuat satu sampai tiga gambar. "
     "untuk atom isi unsur (nama unsur) dan elektron (jumlah elektron per kulit, contoh [2, 8, 1]). "
     "Scene pertama biasanya bertipe judul. "
     "Gunakan fakta yang benar dan jangan mengarang angka; kalau tidak yakin dengan angka, pakai tipe judul atau langkah. "
     'Bentuk JSON mode penjelasan: {"mode": "penjelasan", "title": "...", "gaya": "...", "narator": "...", '
     '"scenes": [{"text": "...", "visual": {"tipe": "...", "judul": "...", "sub": "...", "nilai": 0, "satuan": "...", "label": "...", '
-    '"data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
+    '"gambar": [{"emoji": "...", "label": "...", "kata": "..."}], "panah": false, "data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
     "Balas HANYA JSON valid sesuai mode yang dipilih. "
     "Ide: " + ide
 )
@@ -182,6 +184,19 @@ if mode == "penjelasan":
                     el.append(n)
             o["unsur"] = str(v.get("unsur") or "")[:14]
             o["elektron"] = el or [2, 8, 1]
+        gl = []
+        for g in lst(v.get("gambar"))[:4]:
+            if isinstance(g, dict) and str(g.get("emoji") or "").strip():
+                gl.append({"emoji": str(g["emoji"]).strip()[:12], "label": str(g.get("label") or "")[:16], "kata": str(g.get("kata") or "").lower().strip()[:20]})
+        txt = s["text"].lower()
+        for k, it in enumerate(gl):
+            pos = txt.find(it["kata"]) if it["kata"] else -1
+            it["muncul"] = round(pos / max(len(txt), 1), 3) if pos >= 0 else round(0.05 + 0.7 * k / max(len(gl), 1), 3)
+        if o["tipe"] == "gambar" and not gl:
+            o["tipe"] = "judul"
+        if gl:
+            o["gambar"] = gl
+            o["panah"] = bool(v.get("panah"))
         if o["tipe"] == "judul" and not o["judul"]:
             o["judul"] = title[:24]
         s["visual"] = o

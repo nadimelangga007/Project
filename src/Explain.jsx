@@ -1,5 +1,5 @@
-import React from "react";
-import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import React, { useRef, useState } from "react";
+import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadOrb } from "@remotion/google-fonts/Orbitron";
 import { loadFont as loadFre } from "@remotion/google-fonts/Fredoka";
 import { loadFont as loadExo } from "@remotion/google-fonts/Exo2";
@@ -13,6 +13,7 @@ const fLora = loadLora("normal", { weights: ["400", "700"], subsets: ["latin"] }
 export const THEMES = {
   synthwave: {
     font: fOrb,
+    wf: 0.95,
     text: "#ffffff",
     a1: "#ff2bd6",
     a2: "#00e5ff",
@@ -26,6 +27,7 @@ export const THEMES = {
   },
   papercut: {
     font: fFre,
+    wf: 0.64,
     text: "#fff7e8",
     a1: "#f6a45a",
     a2: "#7ed0c6",
@@ -39,6 +41,7 @@ export const THEMES = {
   },
   isometric: {
     font: fFre,
+    wf: 0.64,
     text: "#2b2d42",
     a1: "#ef6f6c",
     a2: "#5aa9e6",
@@ -52,6 +55,7 @@ export const THEMES = {
   },
   glow: {
     font: fExo,
+    wf: 0.62,
     text: "#e8f4ff",
     a1: "#ffb347",
     a2: "#4fd1ff",
@@ -65,6 +69,7 @@ export const THEMES = {
   },
   maths: {
     font: fLora,
+    wf: 0.6,
     text: "#2a2a2a",
     a1: "#c0532f",
     a2: "#2b6a8f",
@@ -78,7 +83,7 @@ export const THEMES = {
   },
 };
 
-const fit = (len, base, maxW = 940, k = 0.62) => Math.min(base, maxW / (Math.max(len, 1) * k));
+const fit = (len, base, maxW = 940, k = 0.8) => Math.min(base, maxW / (Math.max(len, 1) * k));
 
 const wrap = (s, max) => {
   const lines = [];
@@ -223,7 +228,7 @@ export const BGS = { synthwave: SynthBg, papercut: PaperBg, isometric: IsoBg, gl
 const Heading = ({ P, judul, sub, y, size, pr, max }) => {
   const lines = wrap(judul, max);
   const longest = Math.max(...lines.map((l) => l.length), 1);
-  const fs = Math.min(size, 900 / (longest * 0.62));
+  const fs = Math.min(size, 900 / (longest * (P.wf || 0.62)));
   return (
     <g opacity={pr} transform={`translate(0 ${(1 - pr) * 50})`}>
       {lines.map((l, i) => (
@@ -244,7 +249,7 @@ const Angka = ({ P, v, pr }) => {
   const nilai = Number(v.nilai) || 0;
   const shown = Math.round(nilai * pr);
   const teks = shown.toLocaleString("id-ID") + (v.satuan || "");
-  const fs = Math.min(380, 1500 / Math.max(teks.length, 1));
+  const fs = Math.min(380, 880 / (Math.max(teks.length, 1) * (P.wf || 0.62)));
   return (
     <g>
       <text x="540" y="1040" textAnchor="middle" fontFamily={P.font} fontWeight="800" fontSize={fs} fill={P.a1}>
@@ -380,7 +385,17 @@ const Atom = ({ P, v, frame, pr }) => {
 const Visual = ({ P, v, frame, pr, duration }) => {
   const t = v.tipe;
   if (!t || t === "judul") {
-    return <Heading P={P} judul={v.judul || ""} sub={v.sub} y={860} size={130} pr={pr} max={12} />;
+    const has = Array.isArray(v.gambar) && v.gambar.length > 0;
+    return (
+      <g>
+        <Heading P={P} judul={v.judul || ""} sub={v.sub} y={has ? 330 : 860} size={has ? 100 : 130} pr={pr} max={has ? 14 : 12} />
+        {has && (
+          <foreignObject x="0" y="0" width="1080" height="1920">
+            <GambarLayer P={P} items={v.gambar.slice(0, 3)} frame={frame} duration={duration} panah={v.panah} sc={0.8} dy={260} />
+          </foreignObject>
+        )}
+      </g>
+    );
   }
   return (
     <g>
@@ -390,7 +405,130 @@ const Visual = ({ P, v, frame, pr, duration }) => {
       {t === "donut" && <Donut P={P} v={v} pr={pr} />}
       {t === "langkah" && Array.isArray(v.items) && <Langkah P={P} items={v.items} frame={frame} duration={duration} />}
       {t === "atom" && <Atom P={P} v={v} frame={frame} pr={pr} />}
+      {t === "gambar" && Array.isArray(v.gambar) && (
+        <foreignObject x="0" y="0" width="1080" height="1920">
+          <GambarLayer P={P} items={v.gambar} frame={frame} duration={duration} panah={v.panah} sc={1} dy={0} />
+        </foreignObject>
+      )}
     </g>
+  );
+};
+
+
+const twUrl = (e) => {
+  let s = String(e);
+  if (!s.includes("\u200d")) s = s.replace(/\ufe0f/g, "");
+  const cps = Array.from(s).map((c) => c.codePointAt(0).toString(16)).join("-");
+  return "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/" + cps + ".svg";
+};
+
+const Emo = ({ e, size }) => {
+  const [handle] = useState(() => delayRender("emoji"));
+  const fin = useRef(false);
+  const [ok, setOk] = useState(true);
+  const done = () => {
+    if (!fin.current) {
+      fin.current = true;
+      continueRender(handle);
+    }
+  };
+  if (!ok) return <div style={{ width: size, height: size }} />;
+  return (
+    <img
+      ref={(el) => {
+        if (el && el.complete) done();
+      }}
+      src={twUrl(e)}
+      width={size}
+      height={size}
+      onLoad={done}
+      onError={() => {
+        setOk(false);
+        done();
+      }}
+      style={{ display: "block" }}
+    />
+  );
+};
+
+const CENTERS = {
+  1: [[540, 940]],
+  2: [[300, 940], [780, 940]],
+  3: [[200, 940], [540, 940], [880, 940]],
+  4: [[320, 760], [760, 760], [320, 1190], [760, 1190]],
+};
+const PLATE = { 1: 560, 2: 400, 3: 260, 4: 360 };
+
+const GambarLayer = ({ P, items, frame, duration, panah, sc, dy }) => {
+  const { fps } = useVideoConfig();
+  const list = items.slice(0, 4);
+  const n = list.length;
+  const pos = CENTERS[n];
+  const plate = PLATE[n] * sc;
+  const at = (it, off) => Math.max(0, Math.round((Number(it.muncul) || 0) * duration * 0.8) - off);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }}>
+      {list.map((it, i) => {
+        const a = at(it, 6);
+        const s = spring({ frame: Math.max(0, frame - a), fps, config: { damping: 11, stiffness: 120, mass: 0.7 } });
+        const [x, y] = pos[i];
+        const bob = Math.sin(frame / 18 + i) * 8 * Math.min(1, s);
+        const label = it.label || "";
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x - plate / 2,
+              top: y + dy - plate / 2 + bob,
+              width: plate,
+              textAlign: "center",
+              opacity: frame < a ? 0 : Math.min(1, s * 1.6),
+              transform: "scale(" + s + ")",
+            }}
+          >
+            <div
+              style={{
+                width: plate,
+                height: plate,
+                borderRadius: "50%",
+                background: P.card,
+                border: "8px solid " + P.a1,
+                boxShadow: P.fx === "glow" ? "0 0 50px " + P.a1 : "0 16px 34px rgba(0, 0, 0, 0.35)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Emo e={it.emoji} size={plate * 0.62} />
+            </div>
+            <div
+              style={{
+                marginTop: 18,
+                fontFamily: P.font,
+                fontWeight: 700,
+                fontSize: Math.min(52, (plate * 1.2) / Math.max(label.length * (P.wf || 0.62), 1)),
+                color: P.text,
+                textShadow: P.fx === "glow" ? "0 0 18px " + P.a1 : "none",
+              }}
+            >
+              {label}
+            </div>
+          </div>
+        );
+      })}
+      {panah &&
+        n >= 2 &&
+        n <= 3 &&
+        pos.slice(0, n - 1).map(([x, y], i) => {
+          const p = Math.max(0, Math.min(1, (frame - at(list[i + 1], 14)) / 10));
+          return (
+            <svg key={"ar" + i} width="90" height="80" viewBox="0 0 120 80" style={{ position: "absolute", left: (x + pos[i + 1][0]) / 2 - 45, top: y + dy - 40, opacity: p }}>
+              <path d="M10 40 H90 M68 14 L100 40 L68 66" stroke={P.a2} strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          );
+        })}
+    </div>
   );
 };
 
