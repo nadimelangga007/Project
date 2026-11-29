@@ -18,7 +18,7 @@ RAMBUT = ["hitam", "cokelat", "pirang", "merah", "ungu", "abu", "biru"]
 GAYA = ["pendek", "panjang", "kuncir", "botak"]
 AKS = ["tidak", "topi", "kacamata", "keduanya"]
 VOICE = {"cowok": "id-ID-ArdiNeural", "cewek": "id-ID-GadisNeural"}
-CE_GAYA = ["pixel", "stick", "papan", "komik", "kinetic"]
+CE_GAYA = ["pixel", "stick", "papan", "komik", "kinetic", "synthwave", "papercut", "isometric", "glow", "maths"]
 EX_GAYA = ["synthwave", "papercut", "isometric", "glow", "maths"]
 TIPE = ["judul", "angka", "bar", "donut", "langkah", "atom"]
 candidates = [
@@ -56,7 +56,7 @@ prompt = (
     "Kolom cuaca pilih satu: cerah, mendung, hujan, salju, kabut. "
     "Kolom mood pilih satu: normal, ceria, sedih, tegang, seram (suasana hati adegan). "
     "Kolom gaya (satu untuk seluruh video) pilih satu: pixel, stick (stick figure di kertas putih), papan (papan tulis kapur), "
-    "komik (komik dengan balon dialog), kinetic (hanya teks besar yang bergerak, tanpa karakter). "
+    "komik (komik dengan balon dialog), kinetic (hanya teks besar yang bergerak, tanpa karakter), synthwave, papercut, isometric, glow, maths (karakter dengan tema visual itu, tempat hanya berupa keterangan). "
     "Isi pixel kecuali ide menyebut gaya lain dengan jelas. "
     'Bentuk JSON mode cerita: {"mode": "cerita", "title": "...", "gaya": "pixel", "karakter": [{"nama": "...", "gender": "...", "baju": "...", "celana": "...", "rambut": "...", "gaya_rambut": "...", "aksesori": "..."}], '
     '"scenes": [{"text": "...", "pembicara": 0, "ekspresi": "...", "reaksi": "...", "place": "...", "time": "...", "action": "...", "prop": "...", "pembawa": 0, "cuaca": "...", "mood": "..."}]}. '

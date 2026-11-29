@@ -41,7 +41,7 @@ const pal = (variant, time) => {
   return { ...b, fill: b.bg };
 };
 
-const Wob = ({ frame }) => (
+export const Wob = ({ frame }) => (
   <defs>
     <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed={(Math.floor(frame / 4) % 6) + 1} result="n" />

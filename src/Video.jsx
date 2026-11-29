@@ -14,7 +14,8 @@ import { loadFont as loadComic } from "@remotion/google-fonts/Bangers";
 import { Cast, S as CHAR_S, STRIDE, CF, DEFAULT_KARAKTER } from "./Char";
 import { Interior, INTERIORS } from "./Places";
 import { Outdoor, OUTDOORS } from "./Outdoor";
-import { ExplainScene } from "./Explain";
+import { ExplainScene, THEMES } from "./Explain";
+import { TemaBg, TemaCast } from "./Tema";
 import { StickBg, StickCast, KomikCast, speakerX } from "./Stick";
 import { Kinetic } from "./Kinetic";
 import { SceneCtx, Mood, Particles, CUACA, MOODS } from "./Weather";
@@ -173,6 +174,8 @@ const Scene = ({ text, audio, voice, duration, place, time, action, prop, cuaca,
   const spIdx = Number.isInteger(bicara) ? Math.min(Math.max(bicara, 0), chars.length - 1) : voice.includes("Gadis") ? 1 : 0;
   const nama = String((chars[spIdx] && chars[spIdx].nama) || (spIdx === 1 ? "Gadis" : "Ardi")).toUpperCase();
   const male = spIdx === 0;
+  const thm = ["synthwave", "papercut", "isometric", "glow", "maths"].includes(gaya);
+  const themeFont = thm ? THEMES[gaya].font : null;
   const kom = gaya === "komik";
   const stk = gaya === "stick" || gaya === "papan" || kom;
   const tailX = Math.max(30, Math.min(920, speakerX(Math.min(chars.length, 3), spIdx, action === "jalan") * 15 - 43 - 22));
@@ -196,11 +199,11 @@ const Scene = ({ text, audio, voice, duration, place, time, action, prop, cuaca,
         shapeRendering="crispEdges"
         style={{ position: "absolute", left: 0, top: 0, display: gaya === "kinetic" ? "none" : "block" }}
       >
-        <SceneCtx.Provider value={{ cuaca: cu }}><Pan sc={action === "jalan" ? ((walkStart + frame) * CHAR_S * STRIDE) / CF : 0}>{stk ? <StickBg place={p} time={t} variant={gaya} frame={frame} /> : INTERIORS.includes(p) ? <Interior place={p} time={t} /> : <Outdoor place={p} time={t} frame={frame} />}</Pan></SceneCtx.Provider>
+        <SceneCtx.Provider value={{ cuaca: cu }}><Pan sc={action === "jalan" ? ((walkStart + frame) * CHAR_S * STRIDE) / CF : 0}>{thm ? <TemaBg gaya={gaya} frame={frame} /> : stk ? <StickBg place={p} time={t} variant={gaya} frame={frame} /> : INTERIORS.includes(p) ? <Interior place={p} time={t} /> : <Outdoor place={p} time={t} frame={frame} />}</Pan></SceneCtx.Provider>
         
         {!stk && <rect x="0" y="0" width="72" height="128" fill={TINT[t][0]} opacity={TINT[t][1]} />}
         <Mood mood={mo} />
-        {kom ? <KomikCast frame={frame} time={t} place={p} font={comicFont} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} /> : stk ? <StickCast frame={frame} time={t} variant={gaya} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} /> : <Cast frame={frame} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} />}
+        {kom ? <KomikCast frame={frame} time={t} place={p} font={comicFont} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} /> : thm ? <TemaCast frame={frame} time={t} gaya={gaya} place={p} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} /> : stk ? <StickCast frame={frame} time={t} variant={gaya} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} /> : <Cast frame={frame} karakter={karakter} bicara={spIdx} ekspresi={ekspresi} reaksi={reaksi} action={action} prop={prop} pembawa={pembawa} walkStart={walkStart} />}
         {!INTERIORS.includes(p) && <Particles cuaca={cu} frame={frame} />}
         
       </svg>
@@ -217,7 +220,7 @@ const Scene = ({ text, audio, voice, duration, place, time, action, prop, cuaca,
           boxShadow: kom ? "8px 8px 0 #111111" : "0 8px 0 #5d275d",
           padding: "22px 30px",
           borderRadius: kom ? 40 : 0,
-          fontFamily: kom ? comicFont : stk ? handFont : fontFamily,
+          fontFamily: thm ? themeFont : kom ? comicFont : stk ? handFont : fontFamily,
           fontSize: kom ? 36 : 32,
           lineHeight: 1.65,
         }}

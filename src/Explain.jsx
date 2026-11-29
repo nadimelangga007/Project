@@ -10,7 +10,7 @@ const fFre = loadFre("normal", { weights: ["400", "700"], subsets: ["latin"] }).
 const fExo = loadExo("normal", { weights: ["400", "700"], subsets: ["latin"] }).fontFamily;
 const fLora = loadLora("normal", { weights: ["400", "700"], subsets: ["latin"] }).fontFamily;
 
-const THEMES = {
+export const THEMES = {
   synthwave: {
     font: fOrb,
     text: "#ffffff",
@@ -98,7 +98,7 @@ const wrap = (s, max) => {
   return lines.slice(0, 3);
 };
 
-const Defs = () => (
+export const Defs = () => (
   <defs>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="7" result="b" />
@@ -218,7 +218,7 @@ const MathBg = () => (
   </g>
 );
 
-const BGS = { synthwave: SynthBg, papercut: PaperBg, isometric: IsoBg, glow: GlowBg, maths: MathBg };
+export const BGS = { synthwave: SynthBg, papercut: PaperBg, isometric: IsoBg, glow: GlowBg, maths: MathBg };
 
 const Heading = ({ P, judul, sub, y, size, pr, max }) => {
   const lines = wrap(judul, max);
