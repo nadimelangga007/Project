@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadOrb } from "@remotion/google-fonts/Orbitron";
 import { loadFont as loadFre } from "@remotion/google-fonts/Fredoka";
 import { loadFont as loadExo } from "@remotion/google-fonts/Exo2";
@@ -500,7 +500,11 @@ const GambarLayer = ({ P, items, frame, duration, panah, sc, dy }) => {
                 justifyContent: "center",
               }}
             >
-              <Emo e={it.emoji} size={plate * 0.62} />
+              {it.file ? (
+                <Img src={staticFile(it.file)} style={{ width: plate, height: plate, borderRadius: "50%", objectFit: "cover" }} />
+              ) : (
+                <Emo e={it.emoji} size={plate * 0.62} />
+              )}
             </div>
             <div
               style={{

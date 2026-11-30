@@ -26,13 +26,17 @@
             "emoji": "🌍",
             "label": "Bumi",
             "kata": "langit",
-            "muncul": 0.36
+            "muncul": 0.36,
+            "cari": "earth planet",
+            "file": "img/g1.jpg"
           },
           {
             "emoji": "☀️",
             "label": "Matahari",
             "kata": "matahari",
-            "muncul": 0.709
+            "muncul": 0.709,
+            "cari": "sun",
+            "file": "img/g2.jpg"
           }
         ]
       }
@@ -62,19 +66,25 @@
             "emoji": "☀️",
             "label": "Cahaya matahari",
             "kata": "matahari",
-            "muncul": 0.089
+            "muncul": 0.089,
+            "cari": "sun",
+            "file": "img/g2.jpg"
           },
           {
             "emoji": "🌫️",
             "label": "Atmosfer",
             "kata": "atmosfer",
-            "muncul": 0.316
+            "muncul": 0.316,
+            "cari": "atmosphere clouds",
+            "file": "img/g4.jpg"
           },
           {
             "emoji": "🔵",
             "label": "Langit biru",
             "kata": "langit biru",
-            "muncul": 0.848
+            "muncul": 0.848,
+            "cari": "blue sky",
+            "file": "img/g5.jpg"
           }
         ]
       }
@@ -103,25 +113,33 @@
             "emoji": "🪨",
             "label": "Batu",
             "kata": "batu",
-            "muncul": 0.16
+            "muncul": 0.16,
+            "cari": "rock stone",
+            "file": "img/g6.jpg"
           },
           {
             "emoji": "🌊",
             "label": "Laut",
             "kata": "laut",
-            "muncul": 0.24
+            "muncul": 0.24,
+            "cari": "ocean waves",
+            "file": "img/g7.jpg"
           },
           {
             "emoji": "🏔️",
             "label": "Gunung",
             "kata": "gunung",
-            "muncul": 0.32
+            "muncul": 0.32,
+            "cari": "mountain",
+            "file": "img/g8.jpg"
           },
           {
             "emoji": "🌳",
             "label": "Pohon",
             "kata": "pohon",
-            "muncul": 0.48
+            "muncul": 0.48,
+            "cari": "tree",
+            "file": "img/g9.jpg"
           }
         ]
       }
@@ -150,7 +168,9 @@
             "emoji": "🌈",
             "label": "Pelangi",
             "kata": "pelangi",
-            "muncul": 0.879
+            "muncul": 0.879,
+            "cari": "rainbow",
+            "file": "img/g10.jpg"
           }
         ]
       }
@@ -180,6 +200,7 @@
       }
     }
   ],
-  "gaya": "maths",
-  "mode": "penjelasan"
+  "gaya": "synthwave",
+  "mode": "penjelasan",
+  "gaya_gambar": "foto"
 }

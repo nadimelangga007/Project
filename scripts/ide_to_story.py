@@ -71,14 +71,14 @@ prompt = (
     "untuk bar isi data berupa 3 sampai 6 pasangan label (maksimal 10 karakter) dan nilai (angka); "
     "untuk donut isi nilai (0 sampai 100) dan label; "
     "untuk langkah isi langkah berupa 3 sampai 5 teks pendek (maksimal 28 karakter); "
-    "untuk gambar isi gambar berupa 1 sampai 4 objek, masing-masing punya emoji (satu emoji yang menggambarkan objek, misalnya 🪨 untuk batu, ☀️ untuk matahari, 🌍 untuk bumi), label (nama objek, maksimal 16 karakter), dan kata (kata kunci persis dari narasi, huruf kecil, tempat objek itu disebut); urutkan sesuai urutan disebut dalam narasi; isi panah true kalau objek-objek itu berurutan sebagai sebab-akibat atau alur. "
-    "Utamakan tipe gambar: setiap objek nyata yang disebut dalam narasi (langit, matahari, batu, air, dan sebagainya) harus tampil sebagai gambar pada scene itu; pakai angka, bar, donut, langkah, atau atom hanya kalau memang berupa data atau proses; scene judul juga boleh memuat satu sampai tiga gambar. "
+    "untuk gambar isi gambar berupa 1 sampai 4 objek, masing-masing punya emoji (satu emoji yang menggambarkan objek, misalnya 🪨 untuk batu, ☀️ untuk matahari, 🌍 untuk bumi), label (nama objek, maksimal 16 karakter), cari (kata pencarian gambar dalam bahasa Inggris, 1 sampai 3 kata, berupa benda konkret, misalnya rock, blue sky, ocean), dan kata (kata kunci persis dari narasi, huruf kecil, tempat objek itu disebut); urutkan sesuai urutan disebut dalam narasi; isi panah true kalau objek-objek itu berurutan sebagai sebab-akibat atau alur. "
+    "Utamakan tipe gambar: setiap objek nyata yang disebut dalam narasi (langit, matahari, batu, air, dan sebagainya) harus tampil sebagai gambar pada scene itu; pakai angka, bar, donut, langkah, atau atom hanya kalau memang berupa data atau proses; scene judul juga boleh memuat satu sampai tiga gambar. Isi kolom gaya_gambar (satu untuk seluruh video): ilustrasi, atau foto kalau ide meminta foto asli; kalau tidak disebut isi ilustrasi. "
     "untuk atom isi unsur (nama unsur) dan elektron (jumlah elektron per kulit, contoh [2, 8, 1]). "
     "Scene pertama biasanya bertipe judul. "
     "Gunakan fakta yang benar dan jangan mengarang angka; kalau tidak yakin dengan angka, pakai tipe judul atau langkah. "
-    'Bentuk JSON mode penjelasan: {"mode": "penjelasan", "title": "...", "gaya": "...", "narator": "...", '
+    'Bentuk JSON mode penjelasan: {"mode": "penjelasan", "title": "...", "gaya": "...", "gaya_gambar": "ilustrasi", "narator": "...", '
     '"scenes": [{"text": "...", "visual": {"tipe": "...", "judul": "...", "sub": "...", "nilai": 0, "satuan": "...", "label": "...", '
-    '"gambar": [{"emoji": "...", "label": "...", "kata": "..."}], "panah": false, "data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
+    '"gambar": [{"emoji": "...", "label": "...", "cari": "...", "kata": "..."}], "panah": false, "data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
     "Balas HANYA JSON valid sesuai mode yang dipilih. "
     "Ide: " + ide
 )
@@ -187,7 +187,7 @@ if mode == "penjelasan":
         gl = []
         for g in lst(v.get("gambar"))[:4]:
             if isinstance(g, dict) and str(g.get("emoji") or "").strip():
-                gl.append({"emoji": str(g["emoji"]).strip()[:12], "label": str(g.get("label") or "")[:16], "kata": str(g.get("kata") or "").lower().strip()[:20]})
+                gl.append({"emoji": str(g["emoji"]).strip()[:12], "label": str(g.get("label") or "")[:16], "kata": str(g.get("kata") or "").lower().strip()[:20], "cari": str(g.get("cari") or "").strip()[:40]})
         txt = s["text"].lower()
         for k, it in enumerate(gl):
             pos = txt.find(it["kata"]) if it["kata"] else -1
@@ -203,6 +203,7 @@ if mode == "penjelasan":
     result.pop("karakter", None)
     result["mode"] = "penjelasan"
     result["gaya"] = pick(result.get("gaya"), EX_GAYA, "glow")
+    result["gaya_gambar"] = pick(result.get("gaya_gambar"), ["ilustrasi", "foto"], "ilustrasi")
     result["fps"] = 30
     result["title"] = title
     with open("data/story.json", "w", encoding="utf-8") as f:

@@ -24,6 +24,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IDE: ${{ github.event.inputs.ide }}
         run: python scripts/ide_to_story.py
+      - name: Cari gambar objek
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python scripts/fetch_images.py
       - run: python scripts/generate.py
       - run: npx remotion render src/index.jsx Main out/video.mp4
       - name: Kirim ke Telegram
