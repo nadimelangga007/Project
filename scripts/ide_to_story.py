@@ -78,13 +78,38 @@ prompt = (
     "Gunakan fakta yang benar dan jangan mengarang angka; kalau tidak yakin dengan angka, pakai tipe judul atau langkah. "
     'Bentuk JSON mode penjelasan: {"mode": "penjelasan", "title": "...", "gaya": "...", "gaya_gambar": "ilustrasi", "narator": "...", '
     '"scenes": [{"text": "...", "visual": {"tipe": "...", "judul": "...", "sub": "...", "nilai": 0, "satuan": "...", "label": "...", '
-    '"gambar": [{"emoji": "...", "label": "...", "cari": "...", "kata": "..."}], "panah": false, "data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
+    '"gambar": [{"emoji": "...", "label": "...", "cari": "...", "unggah": 0, "kata": "..."}], "panah": false, "data": [{"label": "...", "nilai": 0}], "langkah": ["..."], "unsur": "...", "elektron": [2, 8, 1]}}]}. '
     "Balas HANYA JSON valid sesuai mode yang dipilih. "
     "Ide: " + ide
 )
 
+import base64
+uploads = []
+try:
+    with open("data/uploads.json", encoding="utf-8") as f:
+        uploads = json.load(f)
+except Exception:
+    uploads = []
+parts = []
+if uploads:
+    prompt = prompt + (
+        " Pengguna menyertakan " + str(len(uploads)) + " gambar (nomor 1 sampai " + str(len(uploads))
+        + ", terlampir setelah teks ini) dengan keterangan: "
+        + "; ".join(str(u["no"]) + " = " + (u.get("cap") or "tanpa keterangan") for u in uploads)
+        + ". Lihat isi gambar-gambar itu. Di mode penjelasan, pakai tipe gambar pada scene yang relevan, dan untuk objek yang sesuai dengan gambar kiriman isi kolom unggah (nomor gambar) serta label yang sesuai isi gambar, tanpa perlu emoji atau cari. Setiap gambar kiriman dipakai sekali, urut sesuai narasi. "
+    )
+parts.append({"text": prompt})
+for u in uploads:
+    try:
+        ext = os.path.splitext(u["file"])[1].lower()
+        mime = {".png": "image/png", ".webp": "image/webp"}.get(ext, "image/jpeg")
+        with open("public/" + u["file"], "rb") as f:
+            parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(f.read()).decode("ascii")}})
+    except Exception as e:
+        print("Gagal baca gambar kiriman", u.get("no"), repr(e)[:80])
+
 body = json.dumps({
-    "contents": [{"parts": [{"text": prompt}]}],
+    "contents": [{"parts": parts}],
     "generationConfig": {"responseMimeType": "application/json"},
 }).encode("utf-8")
 
@@ -186,8 +211,12 @@ if mode == "penjelasan":
             o["elektron"] = el or [2, 8, 1]
         gl = []
         for g in lst(v.get("gambar"))[:4]:
-            if isinstance(g, dict) and str(g.get("emoji") or "").strip():
-                gl.append({"emoji": str(g["emoji"]).strip()[:12], "label": str(g.get("label") or "")[:16], "kata": str(g.get("kata") or "").lower().strip()[:20], "cari": str(g.get("cari") or "").strip()[:40]})
+            if isinstance(g, dict) and (str(g.get("emoji") or "").strip() or int(num(g.get("unggah"))) > 0):
+                gl.append({"emoji": str(g.get("emoji") or "🖼️").strip()[:12], "label": str(g.get("label") or "")[:16], "kata": str(g.get("kata") or "").lower().strip()[:20], "cari": str(g.get("cari") or "").strip()[:40], "unggah": int(num(g.get("unggah")))})
+        for it in gl:
+            n_up = it.get("unggah", 0)
+            if n_up and n_up <= len(uploads):
+                it["file"] = uploads[n_up - 1]["file"]
         txt = s["text"].lower()
         for k, it in enumerate(gl):
             pos = txt.find(it["kata"]) if it["kata"] else -1

@@ -86,6 +86,8 @@ for s in story.get("scenes", []):
     if not isinstance(v, dict):
         continue
     for it in v.get("gambar", []) or []:
+        if it.get("file"):
+            continue
         q = (it.get("cari") or "").strip()
         lang = "en"
         if not q:

@@ -6,6 +6,10 @@ on:
         description: "Ide cerita (kosongkan untuk pakai story.json)"
         required: false
         default: ""
+      gambar:
+        description: "Daftar gambar kiriman (diisi otomatis oleh bot)"
+        required: false
+        default: ""
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -19,6 +23,11 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: pip install edge-tts mutagen
+      - name: Unduh gambar kiriman
+        env:
+          GAMBAR: ${{ github.event.inputs.gambar }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python scripts/fetch_upload.py
       - name: Bikin naskah dengan Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
