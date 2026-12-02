@@ -3,204 +3,264 @@
   "fps": 30,
   "scenes": [
     {
-      "text": "Pernahkah kamu bertanya kenapa langit berwarna biru, padahal matahari terlihat kuning?",
+      "text": "Ini narasi contoh untuk scene 1.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kota",
-      "time": "malam",
-      "action": "bicara",
-      "prop": "tidak",
+      "place": "kamar",
+      "time": "pagi",
       "cuaca": "cerah",
       "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 0,
-      "ekspresi": "senang",
-      "reaksi": "netral",
-      "visual": {
-        "tipe": "judul",
-        "judul": "Warna Langit",
-        "sub": "Misteri cahaya matahari",
-        "gambar": [
-          {
-            "emoji": "🌍",
-            "label": "Bumi",
-            "kata": "langit",
-            "muncul": 0.36,
-            "cari": "earth planet",
-            "file": "img/g1.jpg"
-          },
-          {
-            "emoji": "☀️",
-            "label": "Matahari",
-            "kata": "matahari",
-            "muncul": 0.709,
-            "cari": "sun",
-            "file": "img/g2.jpg"
-          }
-        ]
-      }
+      "kamera": "zoom_masuk",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "duduk",
+          "ekspresi": "netral"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "judul",
+          "chip": "BAYANGKAN KOTA",
+          "teks": "TANPA MACET?"
+        },
+        {
+          "tipe": "chip",
+          "teks": "Rp5.000/LITER?"
+        }
+      ]
     },
     {
-      "text": "Cahaya matahari masuk ke atmosfer, lalu tersebar sehingga terlihat langit biru.",
+      "text": "Ini narasi contoh untuk scene 2.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kota",
-      "time": "malam",
-      "action": "bicara",
-      "prop": "tidak",
+      "place": "kamar",
+      "time": "pagi",
       "cuaca": "cerah",
       "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 0,
-      "ekspresi": "senang",
-      "reaksi": "netral",
-      "visual": {
-        "tipe": "gambar",
-        "judul": "Perjalanan Cahaya",
-        "sub": "",
-        "panah": true,
-        "gambar": [
-          {
-            "emoji": "☀️",
-            "label": "Cahaya matahari",
-            "kata": "matahari",
-            "muncul": 0.089,
-            "cari": "sun",
-            "file": "img/g2.jpg"
-          },
-          {
-            "emoji": "🌫️",
-            "label": "Atmosfer",
-            "kata": "atmosfer",
-            "muncul": 0.316,
-            "cari": "atmosphere clouds",
-            "file": "img/g4.jpg"
-          },
-          {
-            "emoji": "🔵",
-            "label": "Langit biru",
-            "kata": "langit biru",
-            "muncul": 0.848,
-            "cari": "blue sky",
-            "file": "img/g5.jpg"
-          }
-        ]
-      }
+      "kamera": "tetap",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "pegang_hp",
+          "ekspresi": "kaget"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "burst",
+          "teks": "GEMPAR!"
+        }
+      ]
     },
     {
-      "text": "Di bumi ada batu, laut, gunung, dan pohon yang semuanya memantulkan cahaya.",
+      "text": "Ini narasi contoh untuk scene 3.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kota",
-      "time": "malam",
-      "action": "bicara",
-      "prop": "tidak",
+      "place": "kelas",
+      "time": "siang",
       "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 0,
-      "ekspresi": "senang",
-      "reaksi": "netral",
-      "visual": {
-        "tipe": "gambar",
-        "judul": "Isi Bumi",
-        "sub": "",
-        "gambar": [
-          {
-            "emoji": "🪨",
-            "label": "Batu",
-            "kata": "batu",
-            "muncul": 0.16,
-            "cari": "rock stone",
-            "file": "img/g6.jpg"
-          },
-          {
-            "emoji": "🌊",
-            "label": "Laut",
-            "kata": "laut",
-            "muncul": 0.24,
-            "cari": "ocean waves",
-            "file": "img/g7.jpg"
-          },
-          {
-            "emoji": "🏔️",
-            "label": "Gunung",
-            "kata": "gunung",
-            "muncul": 0.32,
-            "cari": "mountain",
-            "file": "img/g8.jpg"
-          },
-          {
-            "emoji": "🌳",
-            "label": "Pohon",
-            "kata": "pohon",
-            "muncul": 0.48,
-            "cari": "tree",
-            "file": "img/g9.jpg"
-          }
-        ]
-      }
+      "mood": "ceria",
+      "kamera": "geser_kiri",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "berdiri",
+          "ekspresi": "senang"
+        },
+        {
+          "i": 1,
+          "pose": "angkat_tangan",
+          "ekspresi": "kaget"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "tag",
+          "teks": "Murid baru",
+          "untuk": 0
+        }
+      ]
     },
     {
-      "text": "Cahaya putih sebenarnya terdiri dari banyak warna seperti pelangi.",
+      "text": "Ini narasi contoh untuk scene 4.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kota",
-      "time": "malam",
-      "action": "bicara",
-      "prop": "tidak",
+      "place": "sidang",
+      "time": "siang",
       "cuaca": "cerah",
-      "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 0,
-      "ekspresi": "senang",
-      "reaksi": "netral",
-      "visual": {
-        "tipe": "gambar",
-        "judul": "Spektrum Cahaya",
-        "sub": "",
-        "gambar": [
-          {
-            "emoji": "🌈",
-            "label": "Pelangi",
-            "kata": "pelangi",
-            "muncul": 0.879,
-            "cari": "rainbow",
-            "file": "img/g10.jpg"
-          }
-        ]
-      }
+      "mood": "tegang",
+      "kamera": "zoom_keluar",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "berdiri",
+          "ekspresi": "marah"
+        },
+        {
+          "i": 2,
+          "pose": "duduk",
+          "ekspresi": "netral"
+        },
+        {
+          "i": 1,
+          "pose": "berdiri",
+          "ekspresi": "sedih"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "tag",
+          "teks": "Hakim",
+          "untuk": 2
+        }
+      ]
     },
     {
-      "text": "Cahaya biru punya panjang gelombang sekitar empat ratus lima puluh nanometer.",
+      "text": "Ini narasi contoh untuk scene 5.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
       "place": "kota",
-      "time": "malam",
-      "action": "bicara",
-      "prop": "tidak",
+      "time": "siang",
       "cuaca": "cerah",
       "mood": "normal",
-      "pembawa": 0,
-      "pembicara": 0,
-      "ekspresi": "senang",
-      "reaksi": "netral",
-      "visual": {
-        "tipe": "angka",
-        "judul": "Panjang Gelombang",
-        "sub": "",
-        "nilai": 450,
-        "satuan": "nm",
-        "label": "Cahaya Biru"
-      }
+      "kamera": "geser_kanan",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "angkat_tangan",
+          "ekspresi": "senang"
+        },
+        {
+          "i": 1,
+          "pose": "angkat_tangan",
+          "ekspresi": "senang"
+        }
+      ],
+      "teks_layar": []
+    },
+    {
+      "text": "Ini narasi contoh untuk scene 6.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "jalan",
+      "time": "senja",
+      "cuaca": "hujan",
+      "mood": "tegang",
+      "kamera": "zoom_masuk",
+      "tokoh": [
+        {
+          "i": 1,
+          "pose": "tunjuk",
+          "ekspresi": "marah"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "chip",
+          "teks": "HOAKS?!"
+        }
+      ]
+    },
+    {
+      "text": "Ini narasi contoh untuk scene 7.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "rumah",
+      "time": "malam",
+      "cuaca": "cerah",
+      "mood": "sedih",
+      "kamera": "tetap",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "duduk",
+          "ekspresi": "sedih"
+        },
+        {
+          "i": 1,
+          "pose": "duduk",
+          "ekspresi": "netral"
+        }
+      ],
+      "teks_layar": []
+    },
+    {
+      "text": "Ini narasi contoh untuk scene 8.",
+      "voice": "id-ID-ArdiNeural",
+      "audio": "audio/scene1.mp3",
+      "seconds": 4.0,
+      "place": "pantai",
+      "time": "pagi",
+      "cuaca": "cerah",
+      "mood": "ceria",
+      "kamera": "zoom_keluar",
+      "tokoh": [
+        {
+          "i": 0,
+          "pose": "angkat_tangan",
+          "ekspresi": "senang"
+        },
+        {
+          "i": 1,
+          "pose": "berdiri",
+          "ekspresi": "senang"
+        },
+        {
+          "i": 2,
+          "pose": "tunjuk",
+          "ekspresi": "senang"
+        }
+      ],
+      "teks_layar": [
+        {
+          "tipe": "burst",
+          "teks": "YEAY!"
+        }
+      ]
     }
   ],
-  "gaya": "synthwave",
-  "mode": "penjelasan",
-  "gaya_gambar": "foto"
+  "gaya": "vektor",
+  "mode": "cerita",
+  "gaya_gambar": "foto",
+  "narator": "cowok",
+  "karakter": [
+    {
+      "nama": "Raka",
+      "gender": "cowok",
+      "baju": "hijau",
+      "celana": "hitam",
+      "rambut": "hitam",
+      "gaya_rambut": "pendek",
+      "aksesori": "tidak",
+      "kulit": "sawo"
+    },
+    {
+      "nama": "Sari",
+      "gender": "cewek",
+      "baju": "merah",
+      "celana": "cokelat",
+      "rambut": "cokelat",
+      "gaya_rambut": "kuncir",
+      "aksesori": "kacamata",
+      "kulit": "terang"
+    },
+    {
+      "nama": "Pak Hakim",
+      "gender": "cowok",
+      "baju": "hitam",
+      "celana": "hitam",
+      "rambut": "abu",
+      "gaya_rambut": "botak",
+      "aksesori": "kacamata",
+      "kulit": "terang"
+    }
+  ]
 }

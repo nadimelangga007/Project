@@ -28,7 +28,14 @@ jobs:
           GAMBAR: ${{ github.event.inputs.gambar }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python scripts/fetch_upload.py
+      - name: Naskah cerita gaya vektor
+        id: vek
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IDE: ${{ github.event.inputs.ide }}
+        run: python scripts/ide_vektor.py
       - name: Bikin naskah dengan Gemini
+        if: steps.vek.outputs.vektor != '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IDE: ${{ github.event.inputs.ide }}

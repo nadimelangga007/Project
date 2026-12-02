@@ -15,6 +15,7 @@ import { Cast, S as CHAR_S, STRIDE, CF, DEFAULT_KARAKTER } from "./Char";
 import { Interior, INTERIORS } from "./Places";
 import { Outdoor, OUTDOORS } from "./Outdoor";
 import { ExplainScene, THEMES } from "./Explain";
+import { VektorScene } from "./Vektor";
 import { TemaBg, TemaCast } from "./Tema";
 import { StickBg, StickCast, KomikCast, speakerX } from "./Stick";
 import { Kinetic } from "./Kinetic";
@@ -255,7 +256,9 @@ export const Video = ({ story }) => {
         if (scene.action === "jalan") walked += duration;
         return (
           <Sequence key={i} from={from} durationInFrames={duration}>
-            {story.mode === "penjelasan" ? (
+            {story.mode !== "penjelasan" && story.gaya === "vektor" ? (
+              <VektorScene scene={scene} story={story} duration={duration} />
+            ) : story.mode === "penjelasan" ? (
               <ExplainScene text={scene.text} audio={scene.audio} visual={scene.visual} gaya={story.gaya} duration={duration} />
             ) : (<Scene
               text={scene.text}
