@@ -45,13 +45,29 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python scripts/fetch_images.py
       - run: python scripts/generate.py
-      - run: npx remotion render src/index.jsx Main out/video.mp4
-      - name: Kirim ke Telegram
+      - name: Pecah jadi bagian
+        run: python scripts/split_parts.py
+      - name: Render dan kirim ke Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          curl -sS -F chat_id="$TELEGRAM_CHAT_ID" -F supports_streaming=true -F video=@out/video.mp4 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+          set -e
+          mkdir -p out
+          n=$(ls data/parts/part*.json | wc -l)
+          i=0
+          for f in $(ls data/parts/part*.json | sort -V); do
+            i=$((i+1))
+            cp "$f" data/timeline.json
+            npx remotion render src/index.jsx Main out/video.mp4 --crf=26
+            size=$(stat -c%s out/video.mp4)
+            if [ "$size" -gt 49000000 ]; then
+              npx remotion render src/index.jsx Main out/video.mp4 --crf=33
+            fi
+            judul=$(python -c "import json;d=json.load(open('data/timeline.json',encoding='utf-8'));print(d.get('title','Video') if isinstance(d,dict) else 'Video')")
+            if [ "$n" -gt 1 ]; then cap="$judul (bagian $i/$n)"; else cap="$judul"; fi
+            curl -sS -F chat_id="$TELEGRAM_CHAT_ID" -F supports_streaming=true --form-string caption="$cap" -F video=@out/video.mp4 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+          done
       - name: Kabari kalau gagal
         if: failure()
         env:
