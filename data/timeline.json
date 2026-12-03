@@ -3,264 +3,64 @@
   "fps": 30,
   "scenes": [
     {
-      "text": "Ini narasi contoh untuk scene 1.",
+      "text": "Ini contoh narasi penjelasan scene 1.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kamar",
-      "time": "pagi",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "kamera": "zoom_masuk",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "duduk",
-          "ekspresi": "netral"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "judul",
-          "chip": "BAYANGKAN KOTA",
-          "teks": "TANPA MACET?"
-        },
-        {
-          "tipe": "chip",
-          "teks": "Rp5.000/LITER?"
-        }
-      ]
+      "visual": {
+        "tipe": "judul",
+        "judul": "Cara Kerja Sel Surya",
+        "sub": "Dari cahaya jadi listrik",
+        "gambar": [
+          {
+            "emoji": "☀️",
+            "label": "Matahari",
+            "kata": "matahari",
+            "muncul": 0.2
+          },
+          {
+            "emoji": "🔋",
+            "label": "Listrik",
+            "kata": "listrik",
+            "muncul": 0.6
+          }
+        ]
+      }
     },
     {
-      "text": "Ini narasi contoh untuk scene 2.",
+      "text": "Ini contoh narasi penjelasan scene 2.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kamar",
-      "time": "pagi",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "kamera": "tetap",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "pegang_hp",
-          "ekspresi": "kaget"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "burst",
-          "teks": "GEMPAR!"
-        }
-      ]
+      "visual": {
+        "tipe": "angka",
+        "judul": "Air di Bumi",
+        "sub": "",
+        "nilai": 71,
+        "satuan": "%",
+        "label": "permukaan bumi tertutup air"
+      }
     },
     {
-      "text": "Ini narasi contoh untuk scene 3.",
+      "text": "Ini contoh narasi penjelasan scene 3.",
       "voice": "id-ID-ArdiNeural",
       "audio": "audio/scene1.mp3",
       "seconds": 4.0,
-      "place": "kelas",
-      "time": "siang",
-      "cuaca": "cerah",
-      "mood": "ceria",
-      "kamera": "geser_kiri",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "berdiri",
-          "ekspresi": "senang"
-        },
-        {
-          "i": 1,
-          "pose": "angkat_tangan",
-          "ekspresi": "kaget"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "tag",
-          "teks": "Murid baru",
-          "untuk": 0
-        }
-      ]
-    },
-    {
-      "text": "Ini narasi contoh untuk scene 4.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "sidang",
-      "time": "siang",
-      "cuaca": "cerah",
-      "mood": "tegang",
-      "kamera": "zoom_keluar",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "berdiri",
-          "ekspresi": "marah"
-        },
-        {
-          "i": 2,
-          "pose": "duduk",
-          "ekspresi": "netral"
-        },
-        {
-          "i": 1,
-          "pose": "berdiri",
-          "ekspresi": "sedih"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "tag",
-          "teks": "Hakim",
-          "untuk": 2
-        }
-      ]
-    },
-    {
-      "text": "Ini narasi contoh untuk scene 5.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "kota",
-      "time": "siang",
-      "cuaca": "cerah",
-      "mood": "normal",
-      "kamera": "geser_kanan",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "angkat_tangan",
-          "ekspresi": "senang"
-        },
-        {
-          "i": 1,
-          "pose": "angkat_tangan",
-          "ekspresi": "senang"
-        }
-      ],
-      "teks_layar": []
-    },
-    {
-      "text": "Ini narasi contoh untuk scene 6.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "jalan",
-      "time": "senja",
-      "cuaca": "hujan",
-      "mood": "tegang",
-      "kamera": "zoom_masuk",
-      "tokoh": [
-        {
-          "i": 1,
-          "pose": "tunjuk",
-          "ekspresi": "marah"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "chip",
-          "teks": "HOAKS?!"
-        }
-      ]
-    },
-    {
-      "text": "Ini narasi contoh untuk scene 7.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "rumah",
-      "time": "malam",
-      "cuaca": "cerah",
-      "mood": "sedih",
-      "kamera": "tetap",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "duduk",
-          "ekspresi": "sedih"
-        },
-        {
-          "i": 1,
-          "pose": "duduk",
-          "ekspresi": "netral"
-        }
-      ],
-      "teks_layar": []
-    },
-    {
-      "text": "Ini narasi contoh untuk scene 8.",
-      "voice": "id-ID-ArdiNeural",
-      "audio": "audio/scene1.mp3",
-      "seconds": 4.0,
-      "place": "pantai",
-      "time": "pagi",
-      "cuaca": "cerah",
-      "mood": "ceria",
-      "kamera": "zoom_keluar",
-      "tokoh": [
-        {
-          "i": 0,
-          "pose": "angkat_tangan",
-          "ekspresi": "senang"
-        },
-        {
-          "i": 1,
-          "pose": "berdiri",
-          "ekspresi": "senang"
-        },
-        {
-          "i": 2,
-          "pose": "tunjuk",
-          "ekspresi": "senang"
-        }
-      ],
-      "teks_layar": [
-        {
-          "tipe": "burst",
-          "teks": "YEAY!"
-        }
-      ]
+      "visual": {
+        "tipe": "langkah",
+        "judul": "Proses Fotosintesis",
+        "sub": "",
+        "items": [
+          "Daun menyerap cahaya",
+          "Akar menyerap air",
+          "CO2 masuk lewat stomata",
+          "Glukosa dan oksigen terbentuk"
+        ]
+      }
     }
   ],
   "gaya": "vektor",
-  "mode": "cerita",
+  "mode": "penjelasan",
   "gaya_gambar": "foto",
-  "narator": "cowok",
-  "karakter": [
-    {
-      "nama": "Raka",
-      "gender": "cowok",
-      "baju": "hijau",
-      "celana": "hitam",
-      "rambut": "hitam",
-      "gaya_rambut": "pendek",
-      "aksesori": "tidak",
-      "kulit": "sawo"
-    },
-    {
-      "nama": "Sari",
-      "gender": "cewek",
-      "baju": "merah",
-      "celana": "cokelat",
-      "rambut": "cokelat",
-      "gaya_rambut": "kuncir",
-      "aksesori": "kacamata",
-      "kulit": "terang"
-    },
-    {
-      "nama": "Pak Hakim",
-      "gender": "cowok",
-      "baju": "hitam",
-      "celana": "hitam",
-      "rambut": "abu",
-      "gaya_rambut": "botak",
-      "aksesori": "kacamata",
-      "kulit": "terang"
-    }
-  ]
+  "narator": "cowok"
 }
